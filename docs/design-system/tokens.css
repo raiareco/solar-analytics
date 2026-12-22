@@ -1,0 +1,25 @@
+@font-face{font-family:"Marcellus";src:url("./fontes/marcellus.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("./fontes/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  /* Marca */
+  --azul:#1C294D; --laranja:#F3652C;
+  /* Azuis de apoio */
+  --azul-campo:#26355F; --azul-borda:#46547F; --azul-linha:#3A4870; --azul-medio:#7C8DBD;
+  --azul-claro:#E6EAF5; --azul-trilho:#EDF0F7; --texto-sobre-azul-suave:#C3CBE2; --menu-texto:#E4E8F4;
+  /* Laranjas de apoio */
+  --laranja-texto:#A93C0E; --laranja-texto-escuro:#7F2C09; --laranja-claro:#FDE6DC; --laranja-selecao:#FDEFE8; --laranja-etiqueta:#FBD9CA;
+  /* Superfícies, linhas e texto */
+  --fundo:#F4F6FB; --superficie:#FFFFFF; --linha:#E1E5EF; --linha-forte:#CBD2E3; --borda-campo:#8A94B0;
+  --texto:#1C294D; --texto-corpo:#3C486B; --texto-suave:#566080;
+  /* Estados */
+  --sucesso-fundo:#DDF0E5; --sucesso-texto:#17573A;
+  --quente:#F3652C; --morno:#D9A21B; --frio:#5B7FC7;
+  /* Tipografia */
+  --fonte-titulo:"Marcellus",serif; --fonte-texto:"Instrument Sans",system-ui,sans-serif;
+  --t-pagina:36px; --t-numero:34px; --t-secao:20px; --t-cartao:17px; --t-menu:15px; --t-corpo:14px; --t-apoio:13px; --t-mini:12px;
+  /* Espaço, raio e sombra */
+  --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:20px; --e-6:24px; --e-8:32px; --e-10:40px;
+  --r-etiqueta:6px; --r-controle:8px; --r-item:10px; --r-coluna:12px; --r-cartao:14px;
+  --sombra-menu:0 12px 32px rgba(10,16,36,.35);
+  --menu-largura:240px; --toque-minimo:44px;
+}

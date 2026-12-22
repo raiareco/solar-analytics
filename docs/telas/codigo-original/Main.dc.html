@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A93C0E}a:hover{color:#7F2C09}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #E1E5EF;padding:12px 8px;text-align:left}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #1C294D; background: #F4F6FB; min-height: 100vh; display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.45">
+<div style="flex: 1 0 240px; background: #1C294D"><dc-import name="Menu" active="dash" store="{{store}}" on-store="{{onStore}}" hint-size="100%,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px) 40px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.1">Dashboard</h1>
+<p style="margin: 0; color: #566080">{{storeLabel}}</p>
+</div>
+<div role="group" aria-label="Período" style="display: flex; gap: 4px; background: #E1E5EF; border-radius: 10px; padding: 4px">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="border: 0; border-radius: 7px; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer; color: #1C294D; background: {{p.bg}}">{{p.label}}</button>
+</sc-for>
+</div>
+</header>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E5EF; border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="display: flex; align-items: center; gap: 20px">
+<svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="{{scoreLabel}}">
+<circle cx="66" cy="66" r="56" fill="none" stroke="#1C294D" stroke-width="2"></circle>
+<circle cx="66" cy="66" r="56" fill="none" stroke="#F3652C" stroke-width="14" pathLength="100" stroke-dasharray="{{scoreDash}}" transform="rotate(170 66 66)"></circle>
+<text x="66" y="78" text-anchor="middle" font-size="38" font-weight="700" fill="#1C294D" font-family="'Instrument Sans', sans-serif">{{score}}</text>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 4px; max-width: 170px">
+<h2 style="margin: 0; font-size: 17px">Nota média do atendimento</h2>
+<p style="margin: 0; color: #566080">De 0 a 100, dada pela IA</p>
+</div>
+</div>
+<dl style="flex: 1 1 520px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 24px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="color: #566080">{{k.label}}</dt>
+<dd style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">{{k.value}}</dd>
+<dd style="margin: 0; font-size: 13px; color: #566080">{{k.note}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section style="flex: 1.500 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E5EF; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">Funil de atendimento</h2>
+<a href="Funil.dc.html" style="font-weight: 600">Abrir funil</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 116px minmax(0, 1fr) 40px 48px; gap: 12px; align-items: center">
+<span>{{f.label}}</span>
+<span style="height: 28px; background: #EDF0F7; border-radius: 4px; display: block"><span style="display: block; height: 28px; border-radius: 4px; background: {{f.color}}; width: {{f.width}}"></span></span>
+<strong style="text-align: right">{{f.value}}</strong>
+<span style="text-align: right; color: #566080">{{f.rate}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; color: #566080">Maior perda: <strong style="color: #1C294D">{{worst}}</strong></p>
+</section>
+
+<section style="flex: 1 1 320px; min-width: 0; background: #1C294D; color: #FFFFFF; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 17px">Follow-ups de hoje</h2>
+<p style="margin: 0; color: #C3CBE2">{{followTotal}} mensagens aguardando aprovação</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{follow}}" as="f" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #3A4870"><span>{{f.label}}</span><strong style="font-variant-numeric: tabular-nums">{{f.value}}</strong></div>
+</sc-for>
+</div>
+<a href="FollowHoje.dc.html" style="margin-top: auto; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #F3652C; color: #1C294D; font-weight: 700; text-decoration: none">Revisar mensagens</a>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section style="flex: 1.500 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E5EF; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px">Comparação entre lojas <span style="font-weight: 400; color: #566080; font-size: 14px">últimos 30 dias</span></h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 480px">
+<thead><tr><th scope="col" style="width: 34%; color: #566080; font-weight: 500">Loja</th><th scope="col" style="width: 14%; color: #566080; font-weight: 500">Nota</th><th scope="col" style="width: 18%; color: #566080; font-weight: 500">Conversas</th><th scope="col" style="width: 18%; color: #566080; font-weight: 500">Agendados</th><th scope="col" style="width: 16%; color: #566080; font-weight: 500">Fechados</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600">Loja Centro · Rafael</th><td><strong>82</strong></td><td>148</td><td>31</td><td>12</td></tr>
+<tr><th scope="row" style="font-weight: 600">Loja Norte · Camila</th><td><strong>74</strong></td><td>117</td><td>22</td><td>8</td></tr>
+<tr><th scope="row" style="font-weight: 600">Loja Sul · Bruno</th><td><strong>68</strong></td><td>96</td><td>14</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E5EF; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px">Por que as conversas param</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>{{r.label}}</span><strong>{{r.pct}}</strong></div>
+<span style="height: 6px; background: #EDF0F7; border-radius: 3px; display: block"><span style="display: block; height: 6px; border-radius: 3px; background: #1C294D; width: {{r.pct}}"></span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1085}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { store: 0, days: 30 }; }
+componentDidMount() { try { const s = Number(localStorage.getItem('sd-loja')); if (s > 0 && s < 4) this.setState({ store: s }); } catch (e) {} }
+renderVals() {
+const N = ['Todas as lojas','Loja Centro · Rafael','Loja Norte · Camila','Loja Sul · Bruno'];
+const nota = [82, 74, 68], wait = [4, 9, 11];
+const F = [[148,118,84,45,31,22,12],[117,88,60,32,22,15,8],[96,66,41,22,14,9,5]];
+const U = [[2,1,1,1,0,1],[2,1,0,1,0,1],[1,1,1,0,1,0]];
+const R = [[34,28,22,16],[30,24,31,15],[26,20,39,15]];
+const s = this.state.store, ix = s ? [s - 1] : [0, 1, 2];
+const k = this.state.days === 7 ? 0.25 : 1;
+const sum = (A) => A[0].map((_, i) => ix.reduce((t, j) => t + A[j][i], 0));
+const base = sum(F), fn = base.map(v => Math.round(v * k));
+const score = Math.round(ix.reduce((t, j) => t + nota[j] * F[j][0], 0) / base[0]);
+const fu = sum(U), ft = fu.reduce((a, b) => a + b, 0);
+const names = ['Boas-vindas','Qualificação','Desenvolvimento','Convite','Agendado','Proposta','Fechado'];
+let w = 1; for (let i = 2; i < 6; i++) if (fn[i] / fn[i - 1] < fn[w] / fn[w - 1]) w = i;
+const pct = (a, b) => Math.round(a / b * 100) + '%';
+return {
+store: s, onStore: (i) => { try { localStorage.setItem('sd-loja', i); } catch (e) {} this.setState({ store: i }); },
+storeLabel: N[s], score, scoreLabel: 'Nota ' + score + ' de 100', scoreDash: score + ' 100',
+periods: [7, 30].map(d => ({ label: d + ' dias', on: this.state.days === d, bg: this.state.days === d ? '#FFFFFF' : 'transparent', pick: () => this.setState({ days: d }) })),
+kpis: [
+{ label: 'Conversas', value: fn[0], note: 'nos últimos ' + this.state.days + ' dias' },
+{ label: 'Agendamentos', value: fn[4], note: pct(fn[4], fn[0]) + ' das conversas' },
+{ label: 'Vendas fechadas', value: fn[6], note: pct(fn[6], fn[4]) + ' dos agendados' },
+{ label: 'Esperando o vendedor', value: ix.reduce((t, j) => t + wait[j], 0), note: 'clientes sem resposta agora' }],
+funnel: names.map((n, i) => ({ label: n, value: fn[i], rate: pct(fn[i], fn[0]), width: pct(fn[i], fn[0]), color: i === 6 ? '#F3652C' : '#1C294D' })),
+worst: names[w - 1] + ' → ' + names[w] + ', só ' + pct(fn[w], fn[w - 1]) + ' avançam',
+followTotal: ft,
+follow: ['Dia 1','Dia 3','Dia 5','Dia 7','Dia 30','Personalizados'].map((l, i) => ({ label: l, value: fu[i] })),
+reasons: ['Achou caro','Vai pensar ou falar com a família','Vendedor demorou a responder','Não informou o motivo'].map((l, i) => [l, s ? R[s - 1][i] : [30,24,31,15][i]]).sort((a, b) => b[1] - a[1]).map(r => ({ label: r[0], pct: r[1] + '%' }))
+};
+}
+}
+</script>
+</body>
+</html>

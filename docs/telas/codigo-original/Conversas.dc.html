@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conversas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A93C0E}a:hover{color:#7F2C09}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #E1E5EF;padding:14px 10px;text-align:left;vertical-align:middle}
+.t thead th{color:#566080;font-weight:500}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #1C294D; background: #F4F6FB; min-height: 100vh; display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.45">
+<div style="flex: 1 0 240px; background: #1C294D"><dc-import name="Menu" active="conv" store="{{store}}" on-store="{{onStore}}" hint-size="100%,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px) 40px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.1">Conversas</h1>
+<p style="margin:0;color:#566080">{{storeLabel}}</p>
+</div>
+
+</header>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end"><div role="group" aria-label="Situação" style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{vez}}" as="x" hint-placeholder-count="5"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="min-height:44px;padding:0 14px;border-radius:8px;border:1px solid {{x.bd}};background:{{x.bg}};color:{{x.fg}};font:inherit;font-weight:600;cursor:pointer">{{x.label}}</button></sc-for></div><div style="display:flex;flex-wrap:wrap;gap:12px"><label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566080;width:130px;flex:0 0 auto">Etapa<select value="{{fe}}" onChange="{{setFe}}" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;font-size:14px;width:100%"><option value="">Todas</option><option value="Boas-vindas">Boas-vindas</option><option value="Qualificação">Qualificação</option><option value="Desenvolvimento">Desenvolvimento</option><option value="Convite">Convite</option><option value="Agendado">Agendado</option><option value="Compareceu ou faltou">Compareceu ou faltou</option><option value="Proposta">Proposta</option><option value="Objeções">Objeções</option></select></label><label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566080;width:130px;flex:0 0 auto">Temperatura<select value="{{ft}}" onChange="{{setFt}}" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;font-size:14px;width:100%"><option value="">Todas</option><option value="Quente">Quente</option><option value="Morno">Morno</option><option value="Frio">Frio</option></select></label><label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#566080;width:150px;flex:0 0 auto">Nota<select value="{{fn}}" onChange="{{setFn}}" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;font-size:14px;width:100%"><option value="">Todas</option><option value="b">Abaixo de 70</option><option value="m">70 a 84</option><option value="a">85 ou mais</option></select></label></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<section aria-label="Conversas" style="flex:1 1 250px;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;box-sizing:border-box;min-width:0;overflow:hidden">
+<sc-for list="{{list}}" as="x" hint-placeholder-count="6"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="width:100%;border:0;border-bottom:1px solid #E1E5EF;background:{{x.bg}};color:#1C294D;font:inherit;text-align:left;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="display:flex;justify-content:space-between;gap:8px"><strong>{{x.n}}</strong><span style="font-size:12px;color:#566080">{{x.hora}}</span></span><span style="font-size:13px;color:#566080;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{x.last}}</span><span style="display:flex;justify-content:space-between;font-size:12px"><span>{{x.loja}} · {{x.e}}</span><strong style="color:#A93C0E">{{x.nota}}</strong></span></button></sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:32px 16px;color:#566080">Nenhuma conversa com estes filtros.</p></sc-if>
+</section>
+<sc-if value="{{has}}" hint-placeholder-val="{{true}}"><section aria-label="Mensagens" style="flex:1.7 1 340px;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;overflow:hidden;min-height:660px">
+<div style="padding:16px 20px;border-bottom:1px solid #E1E5EF;display:flex;justify-content:space-between;gap:12px;align-items:center"><div><h2 style="margin:0;font-size:17px">{{c.n}}</h2><p style="margin:0;color:#566080;font-size:13px">{{c.loja}} · atendido por {{c.vend}}</p></div><span style="display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap;background:#E6EAF5;color:#1C294D">{{c.vezT}}</span></div>
+<div style="flex:1;background:#E9EDF6;padding:20px;display:flex;flex-direction:column;gap:10px"><sc-for list="{{msgs}}" as="x" hint-placeholder-count="5"><div style="align-self:{{x.al}};max-width:78%;background:{{x.bg}};color:{{x.fg}};border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px"><span>{{x.t}}</span><span style="font-size:12px;align-self:flex-end;color:{{x.hc}}">{{x.h}}</span></div></sc-for></div>
+<div style="padding:14px 16px;display:flex;gap:10px"><label style="flex:1;min-width:0"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Escrever mensagem</span><input type="text" placeholder="Escrever mensagem" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;width:100%"></label><button type="button" style="min-height:46px;box-sizing:border-box;padding:0 20px;border:0;border-radius:8px;background:#F3652C;color:#1C294D;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Enviar</button></div>
+</section>
+<aside aria-label="Análise da IA" style="flex:1.2 1 290px;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;box-sizing:border-box;min-width:0;padding:20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:16px;align-items:center"><svg width="92" height="92" viewBox="0 0 132 132" role="img" aria-label="{{c.notaL}}"><circle cx="66" cy="66" r="56" fill="none" stroke="#1C294D" stroke-width="2"></circle><circle cx="66" cy="66" r="56" fill="none" stroke="#F3652C" stroke-width="14" pathLength="100" stroke-dasharray="{{c.dash}}" transform="rotate(170 66 66)"></circle><text x="66" y="79" text-anchor="middle" font-size="40" font-weight="700" fill="#1C294D" font-family="'Instrument Sans', sans-serif">{{c.nota}}</text></svg><div><h2 style="margin:0;font-size:17px">Nota do atendimento</h2><p style="margin:0;color:#566080">{{c.e}} · {{c.t}}</p></div></div>
+<div style="display:flex;flex-direction:column;gap:9px"><sc-for list="{{crit}}" as="x" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:128px minmax(0,1fr) 26px;gap:10px;align-items:center;font-size:13px"><span>{{x.l}}</span><span style="height:6px;border-radius:3px;background:#E6EAF5"><span style="display:block;height:6px;border-radius:3px;background:{{x.c}};width:{{x.w}}"></span></span><strong style="text-align:right">{{x.v}}</strong></div></sc-for></div>
+<div><h3 style="margin:0 0 4px;font-size:14px">Resumo</h3><p style="margin:0;color:#3C486B">{{c.resumo}}</p></div>
+<div><h3 style="margin:0 0 4px;font-size:14px">Onde parou</h3><p style="margin:0;color:#3C486B">{{c.parou}}</p></div>
+<div style="background:#FDE6DC;border-radius:10px;padding:14px"><h3 style="margin:0 0 4px;font-size:14px">Próxima ação</h3><p style="margin:0">{{c.acao}}</p></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px"><button type="button" onClick="{{analisar}}" style="min-height:46px;box-sizing:border-box;padding:0 18px;border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Analisar agora</button><p style="margin:0;color:#566080;font-size:13px;text-align:center">{{quando}}</p></div>
+</aside></sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = Object.assign({ store: 0, fe: '', fg: '', ft: '' }, { sel: 0, z: '', fn: '', an: {} }); }
+componentDidMount() { try { const s = Number(localStorage.getItem('sd-loja')); if (s > 0 && s < 4) this.setState({ store: s }); } catch (e) {} }
+renderVals() {
+const CUR={"Boas-vindas": [30, 29, 30], "Qualificação": [26, 21, 14], "Desenvolvimento": [29, 19, 10], "Convite": [14, 10, 8], "Agendado": [6, 5, 3], "Compareceu ou faltou": [3, 2, 2], "Proposta": [6, 4, 2], "Objeções": [4, 3, 2], "Fechado": [12, 8, 5], "Perdido": [18, 16, 20]};
+const LOJA=['Todas as lojas','Loja Centro','Loja Norte','Loja Sul'], VEND=['','Rafael','Camila','Bruno'];
+const st = this.state, S = (o) => this.setState(o);
+const ok = (c) => (!st.store || c.s === st.store) && (!st.fe || c.e === st.fe) && (!st.fg || c.g === st.fg) && (!st.ft || c.t === st.ft);
+const TC = { Quente: '#F3652C', Morno: '#D9A21B', Frio: '#5B7FC7' };
+const V = { store: st.store, onStore: (i) => { try { localStorage.setItem('sd-loja', i); } catch (e) {} S({ store: i }); },
+storeLabel: st.store ? LOJA[st.store] + ' · ' + VEND[st.store] : 'Todas as lojas', fe: st.fe, fg: st.fg, ft: st.ft,
+setFe: (e) => S({ fe: e.target.value }), setFg: (e) => S({ fg: e.target.value }), setFt: (e) => S({ ft: e.target.value }) };
+const seg = (arr, cur, key) => arr.map(a => ({ label: a[1], on: cur === a[0], bg: cur === a[0] ? '#1C294D' : '#FFFFFF', fg: cur === a[0] ? '#FFFFFF' : '#1C294D', bd: cur === a[0] ? '#1C294D' : '#CBD2E3', pick: () => S({ [key]: a[0] }) }));
+const CV=[{"id": 3, "n": "Eduardo Sales", "s": 1, "e": "Proposta", "t": "Quente", "vez": "cliente", "hora": "18/12", "crit": [92, 90, 88, 78, 92], "nota": 88, "resumo": "Quer instalar em casa. Conta média de R$ 620. Recebeu proposta e gostou do prazo, mas não falou do valor.", "parou": "Depois de receber a proposta", "acao": "Perguntar direto sobre o parcelamento e oferecer uma segunda opção.", "msgs": [["c", "Boa tarde! Vocês instalam em casa de telhado colonial?", "14:02"], ["v", "Boa tarde, Eduardo! Instalamos sim. Sua conta de luz fica em torno de quanto?", "14:05"], ["c", "Uns 620 por mês", "14:09"], ["v", "Perfeito. Preparei uma proposta com 12 painéis e instalação em até 20 dias. Segue em PDF.", "15:30"], ["c", "Recebi. O prazo é bom, vou olhar com calma", "15:41"], ["v", "Combinado! Qualquer dúvida estou por aqui.", "15:42"]]}, {"id": 13, "n": "Aline Torres", "s": 3, "e": "Desenvolvimento", "t": "Morno", "vez": "cliente", "hora": "18/12", "crit": [48, 80, 76, 71, 80], "nota": 71, "resumo": "Interessada, mas com receio da manutenção. Esperou 6 horas pela resposta.", "parou": "Depois da dúvida sobre manutenção", "acao": "Explicar a manutenção em uma frase e convidar para ver um sistema instalado.", "msgs": [["c", "Oi, dá muito trabalho limpar as placas?", "09:12"], ["v", "Oi, Aline! São duas limpezas por ano, bem simples.", "15:20"], ["c", "Entendi", "15:48"], ["v", "Quer que eu te explique como funciona?", "15:50"]]}, {"id": 41, "n": "Marta Queiroz", "s": 2, "e": "Qualificação", "t": "Quente", "vez": "vendedor", "hora": "08:41", "crit": [60, 78, 74, 72, 76], "nota": 72, "resumo": "Tem uma pousada com conta alta e quer resolver antes da alta temporada.", "parou": "Aguardando resposta sobre prazo", "acao": "Responder o prazo hoje e pedir a conta de luz.", "msgs": [["c", "Olá, tenho uma pousada e a conta passa de 3 mil", "08:02"], ["v", "Olá, Marta! Dá para reduzir bastante. A pousada é própria?", "08:10"], ["c", "É sim. Consigo instalar até janeiro?", "08:41"]]}, {"id": 2, "n": "Patrícia Lemos", "s": 1, "e": "Qualificação", "t": "Morno", "vez": "cliente", "hora": "20/12", "crit": [84, 80, 70, 74, 82], "nota": 78, "resumo": "Dona de padaria. Ficou de enviar a conta de luz.", "parou": "Ao pedir a conta de luz", "acao": "Lembrar da conta de luz e dizer que basta uma foto.", "msgs": [["c", "Queria um orçamento para minha padaria", "10:15"], ["v", "Claro, Patrícia! Me manda uma foto da última conta de luz?", "10:19"], ["c", "Mando mais tarde", "10:33"]]}, {"id": 9, "n": "Tereza Campos", "s": 2, "e": "Proposta", "t": "Quente", "vez": "cliente", "hora": "18/12", "crit": [80, 84, 82, 76, 83], "nota": 81, "resumo": "Clínica pequena. Gostou da proposta e vai decidir com o sócio.", "parou": "Antes da conversa com o sócio", "acao": "Oferecer uma reunião curta com os dois.", "msgs": [["v", "Tereza, essa é a proposta da clínica. O que achou?", "11:02"], ["c", "Gostei, preciso falar com meu sócio", "11:30"], ["v", "Claro! A condição vale até o dia 30.", "11:34"]]}, {"id": 42, "n": "Ricardo Assis", "s": 3, "e": "Boas-vindas", "t": "Morno", "vez": "vendedor", "hora": "08:26", "crit": [42, 70, 60, 64, 69], "nota": 61, "resumo": "Pediu preço e ainda não teve resposta.", "parou": "Esperando o primeiro atendimento", "acao": "Responder agora e perguntar se é casa ou empresa.", "msgs": [["c", "Bom dia, qual o valor do kit solar?", "08:26"]]}];
+const b = CV.filter(c => (!st.store || c.s === st.store) && (!st.fe || c.e === st.fe) && (!st.ft || c.t === st.ft) && (!st.fn || (st.fn === 'b' ? c.nota < 70 : st.fn === 'm' ? c.nota >= 70 && c.nota < 85 : c.nota >= 85)));
+const l = b.filter(c => !st.z || c.vez === st.z), c = l.find(x => x.id === st.sel) || l[0];
+return Object.assign(V, { fn: st.fn, setFn: (e) => S({ fn: e.target.value }), vez: seg([['','Todas'],['vendedor','Esperando o vendedor'],['cliente','Esperando o cliente']], st.z, 'z'),
+list: l.map(x => ({ n: x.n, e: x.e, hora: x.hora, nota: x.nota, loja: LOJA[x.s], last: x.msgs[x.msgs.length - 1][1], on: x === c, bg: x === c ? '#FDEFE8' : '#FFFFFF', pick: () => S({ sel: x.id }) })),
+empty: !l.length, has: !!c, c: c ? Object.assign({}, c, { loja: LOJA[c.s], vend: VEND[c.s], vezT: c.vez === 'cliente' ? 'Esperando o cliente' : 'Esperando o vendedor', notaL: 'Nota ' + c.nota + ' de 100', dash: c.nota + ' 100' }) : {},
+msgs: c ? c.msgs.map(m => { const v = m[0] === 'v'; return { t: m[1], h: m[2], al: v ? 'flex-end' : 'flex-start', bg: v ? '#1C294D' : '#FFFFFF', fg: v ? '#FFFFFF' : '#1C294D', hc: v ? '#C3CBE2' : '#566080' }; }) : [],
+crit: c ? ['Tempo de resposta','Desenvoltura','Qualificação','Objeções','Próximo passo'].map((n, i) => ({ l: n, v: c.crit[i], w: c.crit[i] + '%', c: c.crit[i] < 65 ? '#F3652C' : '#1C294D' })) : [],
+analisar: () => S({ an: Object.assign({}, st.an, { [c.id]: 1 }) }), quando: c && st.an[c.id] ? 'Analisada agora' : 'Última análise: hoje, 1h12' });
+}
+}
+</script>
+</body>
+</html>

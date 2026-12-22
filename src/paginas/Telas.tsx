@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Abas, Botao, Cabecalho, Campo, Cartao, Estado, Etiqueta, Opcoes, Tabela } from '../componentes/Basicos'
 import { useContexto } from '../componentes/Estrutura'
+import { useSessao } from '../sessao'
 
 const Voltar = ({ para }: { para: string }) => <Link className="botao" to={para}>Voltar</Link>
 
@@ -55,10 +56,11 @@ const vaziosFollow = {
 } as const
 export function FollowUp({ aba }: { aba: keyof typeof vaziosFollow | 'cadencia' }) {
   const { nomeLoja } = useContexto()
+  const cria = useSessao().eu!.perfil !== 'vendedor'
   return (
     <>
       <Cabecalho titulo="Follow-up" apoio={nomeLoja}>
-        {(aba === 'hoje' || aba === 'personalizados') && <Link className="botao botao-principal" to="/follow-up/novo">Novo follow-up</Link>}
+        {cria && (aba === 'hoje' || aba === 'personalizados') && <Link className="botao botao-principal" to="/follow-up/novo">Novo follow-up</Link>}
       </Cabecalho>
       <Abas rotulo="Follow-up" itens={abasFollow} />
       {aba === 'cadencia' ? (
@@ -79,10 +81,11 @@ export function FollowUp({ aba }: { aba: keyof typeof vaziosFollow | 'cadencia' 
 
 export function Disparos() {
   const { nomeLoja } = useContexto()
+  const cria = useSessao().eu!.perfil !== 'vendedor'
   return (
     <>
       <Cabecalho titulo="Disparos" apoio={nomeLoja}>
-        <Link className="botao botao-principal" to="/disparos/novo">Novo disparo</Link>
+        {cria && <Link className="botao botao-principal" to="/disparos/novo">Novo disparo</Link>}
       </Cabecalho>
       <Cartao titulo="Todos os disparos">
         <Tabela titulo="Todos os disparos" colunas={['Disparo', 'Data', 'Contatos', 'Respostas', 'Situação']} linhas={[]} vazio="Nenhum disparo criado ainda." />
@@ -119,66 +122,22 @@ export function Agenda() {
   )
 }
 
-export function Empresas() {
-  return (
-    <>
-      <Cabecalho titulo="Empresas" apoio="Administração" />
-      <Cartao>
-        <Tabela titulo="Empresas" colunas={['Empresa', 'Gestor', 'WhatsApps', 'Usuários', 'Acesso']} linhas={[]} vazio="Nenhuma empresa cadastrada. O cadastro entra na etapa 2." />
-      </Cartao>
-    </>
-  )
-}
-
-export function Usuarios() {
-  return (
-    <>
-      <Cabecalho titulo="Usuários" apoio="Administração">
-        <Link className="botao botao-principal" to="/usuarios/novo">Novo usuário</Link>
-      </Cabecalho>
-      <Cartao>
-        <Tabela titulo="Usuários" colunas={['Usuário', 'Perfil', 'Empresa', 'WhatsApps que acessa', 'Último acesso', 'Situação']} linhas={[]} vazio="Nenhum usuário cadastrado. O cadastro entra na etapa 2." />
-      </Cartao>
-    </>
-  )
-}
-
-export function Configuracoes() {
-  return (
-    <>
-      <Cabecalho titulo="Configurações" apoio="Vale para todas as lojas" />
-      <Cartao titulo="WhatsApps conectados" acao={<Link className="botao" to="/configuracoes/whatsapp">Conectar WhatsApp</Link>}>
-        <Tabela titulo="WhatsApps conectados" colunas={['Loja', 'Vendedor', 'Número', 'Conexão', 'Limite por dia']} linhas={[]} vazio="Nenhum WhatsApp conectado ainda." />
-      </Cartao>
-      <Cartao titulo="Modelo de IA" acao={<Etiqueta>Disponível na etapa 5</Etiqueta>}>
-        <p className="apoio">Só o administrador geral escolhe o provedor, o modelo e a chave usados na análise das conversas.</p>
-        <div className="grade">
-          <div className="c6">
-            <Campo rotulo="Provedor">
-              <select disabled defaultValue="">
-                <option value="">Escolha o provedor</option>
-                <option>OpenRouter</option>
-                <option>OpenAI</option>
-                <option>Anthropic</option>
-              </select>
-            </Campo>
-          </div>
-          <div className="c6">
-            <Campo rotulo="Modelo">
-              <select disabled><option>Escolha primeiro o provedor</option></select>
-            </Campo>
-          </div>
-        </div>
-      </Cartao>
-    </>
-  )
-}
-
 export function EmConstrucao({ titulo, apoio, voltar, etapa }: { titulo: string; apoio: string; voltar: string; etapa: number }) {
   return (
     <>
       <Cabecalho titulo={titulo} apoio={apoio}><Voltar para={voltar} /></Cabecalho>
       <Estado titulo="Esta tela ainda não funciona">O formulário entra na etapa {etapa}.</Estado>
+    </>
+  )
+}
+
+export function SemPermissao() {
+  return (
+    <>
+      <Cabecalho titulo="Sem permissão" apoio="Esta tela não faz parte do seu acesso" />
+      <Estado titulo="Você não tem acesso a esta tela" acao={<Link className="botao botao-principal" to="/dashboard">Ir para o Dashboard</Link>}>
+        Se precisar dela, fale com o administrador ou o gestor da sua empresa.
+      </Estado>
     </>
   )
 }

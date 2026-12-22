@@ -27,7 +27,7 @@ Definidas em 21/12/2026. Valem mais que o texto de `PROMPT-PRINCIPAL.md` e das e
 
 | Recurso | Situação |
 |---|---|
-| Supabase | Projeto "Solar Analytics", São Paulo, plano gratuito. Vazio |
+| Supabase | Projeto "Solar Analytics", São Paulo, plano gratuito |
 | Site | `https://raiareco.github.io/solar-analytics/`, na branch `gh-pages`, gerada automaticamente |
 
 ## Etapa 1: base do projeto e design system
@@ -38,12 +38,34 @@ Definidas em 21/12/2026. Valem mais que o texto de `PROMPT-PRINCIPAL.md` e das e
 - Verificação automática de tipos, lint, testes e chaves no GitHub.
 
 **Ainda não funciona**
-- Login. O botão Entrar só abre as telas, que estão vazias.
-- Menu por perfil: a regra existe e está testada, mas o perfil está fixo em administrador até a etapa 2.
-- Formulários de usuário, WhatsApp, follow-up e disparo, que entram nas etapas próprias.
+- Formulários de WhatsApp, follow-up e disparo, que entram nas etapas próprias.
+
+## Etapa 2: empresas, usuários e permissões
+
+**Situação: código pronto e testado localmente. Falta aplicar no Supabase e publicar.**
+
+**No código**
+- Tabelas de acesso com RLS, em `supabase/migrations`. O site só lê as tabelas. Toda gravação passa por funções que conferem quem pediu.
+- Função de servidor `usuarios`, que cria logins, troca senhas e bloqueia acessos. É a única que usa a chave de serviço.
+- Login, saída, troca da própria senha, telas Empresas, Usuários, Novo usuário e edição.
+- Lojas e troca de vendedor, em Configurações, com o histórico de cada período.
+- Testes de cada linha da tabela de permissões, em `src/testes/permissoes.teste.ts`, com as migrações reais em um PostgreSQL local.
+
+**Decisões**
+- A loja é criada em Configurações e recebe o WhatsApp na etapa 3. No protótipo, ela nascia junto com a conexão.
+- Quem é gestor de uma lista de lojas não altera um vendedor que também atua fora dela.
+- A edição não dá nem tira o perfil de administrador. Um novo administrador é criado em Novo usuário.
+- A senha tem no mínimo 10 caracteres. Quem recebeu uma senha pode trocá-la em "Trocar minha senha".
+- O e-mail do primeiro administrador é gravado só no banco. A conta precisa ser criada no painel do Supabase para receber o perfil.
+
+**Para concluir, nesta ordem**
+1. Aplicar a migração no Supabase.
+2. Publicar a função `usuarios`, com `verify_jwt` desligado, porque ela mesma confere a sessão.
+3. Gravar o e-mail autorizado em `privado.primeiro_administrador`.
+4. O responsável cria a conta no painel do Supabase e desliga o cadastro público.
+5. Publicar o site e testar o login de verdade.
 
 ## Pendências
 
-- Etapa 2: definir a senha do primeiro administrador direto no painel do Supabase, nunca na conversa nem no código.
 - Antes de usar conversas reais: avaliar o plano pago do Supabase, porque o gratuito tem limite de 500 MB, não inclui backup e pausa após uma semana sem uso.
 - Antes da etapa 4: definir por quanto tempo guardar mensagens e mídias.

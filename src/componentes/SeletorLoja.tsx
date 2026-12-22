@@ -38,10 +38,10 @@ export function SeletorLoja({ empresa, lojas, selecionada, aoSelecionar }: Props
     }
   }, [aberto])
 
-  const total = lojas.length === 1 ? '1 WhatsApp' : `${lojas.length} WhatsApps`
+  const total = lojas.length === 1 ? '1 loja' : `${lojas.length} lojas`
   const opcoes = [
     { id: null as string | null, nome: 'Todas as lojas', apoio: `${empresa} · ${total}` },
-    ...lojas.map((l) => ({ id: l.id as string | null, nome: l.nome, apoio: `${l.vendedor} · ${l.conectado ? 'conectado' : 'desconectado'}` })),
+    ...lojas.map((l) => ({ id: l.id as string | null, nome: l.nome, apoio: `${l.vendedor} · ${l.conectado ? 'conectado' : 'sem WhatsApp'}` })),
   ]
   const atual = opcoes.find((o) => o.id === selecionada) ?? opcoes[0]!
 
@@ -74,7 +74,7 @@ export function SeletorLoja({ empresa, lojas, selecionada, aoSelecionar }: Props
               <span>{o.apoio}</span>
             </button>
           ))}
-          {lojas.length === 0 && <span className="seletor-vazio">As lojas aparecem aqui quando o primeiro WhatsApp for conectado.</span>}
+          {lojas.length === 0 && <span className="seletor-vazio">As lojas aparecem aqui depois de criadas em Configurações.</span>}
         </div>
       )}
     </div>

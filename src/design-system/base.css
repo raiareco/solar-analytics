@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .menu-rodape img{width:120px;height:auto;display:block}
 .menu-usuario{border-top:1px solid var(--azul-linha);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .menu-usuario strong{display:block;font-size:var(--t-corpo);color:#fff}
-.menu-usuario a{color:#fff;font-size:var(--t-corpo);min-height:var(--toque-minimo);display:flex;align-items:center}
+.menu-usuario button{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;color:#fff;font-size:var(--t-corpo);min-height:var(--toque-minimo);display:flex;align-items:center}
 
 /* Seletor de loja */
 .seletor{position:relative}
@@ -151,3 +151,30 @@ button,input,select,textarea{font:inherit;color:inherit}
   .login-area{flex:1;align-items:flex-start;padding:32px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Etapa 2: formulários de acesso */
+.menu-senha{color:var(--texto-sobre-azul-suave);min-height:var(--toque-minimo);display:flex;align-items:center;margin-top:-10px}
+.menu-senha:hover{color:#fff}
+.c4{grid-column:span 4}.c8{grid-column:span 8}
+.alinhar-topo{align-items:start}
+.pilha{display:flex;flex-direction:column;gap:16px;min-width:0}
+.formulario,.campo-senha{display:flex;flex-direction:column;gap:14px}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.linha-formulario{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.linha-formulario .campo{flex:1 1 220px;max-width:360px}
+.estreito{max-width:460px}
+.duas-linhas{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px}
+.duas-linhas>span:not(.etiqueta){font-size:var(--t-mini);color:var(--texto-suave)}
+.aviso-sucesso{background:var(--sucesso-fundo);color:var(--sucesso-texto)}
+.opcoes-perfil{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opcao-perfil{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--linha-forte);border-radius:var(--r-item);cursor:pointer}
+.opcao-perfil:has(:checked){background:var(--azul-claro);border-color:var(--azul)}
+.opcao-perfil>span{display:flex;flex-direction:column;gap:2px}
+.opcao-perfil>span>span{font-size:var(--t-apoio);color:var(--texto-suave)}
+.opcao-perfil input,.marcar input{accent-color:var(--azul);width:18px;height:18px;margin:2px 0 0;flex:none}
+.marcar{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer}
+.lista-lojas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 20px}
+.lista-lojas .marcar{border-top:1px solid var(--linha)}
+.linhas li{gap:16px}.linhas strong{text-align:right}
+.tela-cheia{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+@media (max-width:1000px){.c4,.c8{grid-column:span 12}}

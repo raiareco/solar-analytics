@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom'
 import logo from '../design-system/logo/logo-laranja.svg'
 import { menuDoPerfil, type ItemMenu, type Perfil } from '../navegacao'
+import { useSessao } from '../sessao'
 import { SeletorLoja, type Loja } from './SeletorLoja'
 
 export interface Contexto {
@@ -22,7 +23,17 @@ function Itens({ itens, aoNavegar }: { itens: ItemMenu[]; aoNavegar: () => void 
 
 const nomes: Record<Perfil, string> = { administrador: 'Administrador', gestor: 'Gestor', vendedor: 'Vendedor' }
 
-export function Estrutura({ perfil, empresa, lojas }: { perfil: Perfil; empresa: string; lojas: readonly Loja[] }) {
+export function Estrutura() {
+  const { eu, dados, empresaId, erro, sair } = useSessao()
+  const { perfil } = eu!
+  const empresa = dados.empresas.find((e) => e.id === empresaId)?.nome ?? 'Nenhuma empresa'
+  // A lista já vem do banco só com as lojas que a pessoa pode ver.
+  const lojas: Loja[] = dados.lojas
+    .filter((l) => l.empresa_id === empresaId)
+    .map((l) => {
+      const vendedor = dados.vendedores.find((v) => v.loja_id === l.id && !v.fim)?.vendedor_id
+      return { id: l.id, nome: l.nome, vendedor: dados.usuarios.find((u) => u.id === vendedor)?.nome ?? 'Sem vendedor', conectado: false }
+    })
   const [loja, setLoja] = useState<string | null>(null)
   const [aberto, setAberto] = useState(false)
   const { pathname } = useLocation()
@@ -61,15 +72,17 @@ export function Estrutura({ perfil, empresa, lojas }: { perfil: Perfil; empresa:
             <span>Última análise da IA: ainda não houve</span>
             <div className="menu-usuario">
               <span>
-                <strong>Você</strong>
+                <strong>{eu!.nome}</strong>
                 {nomes[perfil]}
               </span>
-              <Link to="/entrar">Sair</Link>
+              <button type="button" onClick={() => void sair()}>Sair</button>
             </div>
+            <Link className="menu-senha" to="/minha-senha" onClick={fechar}>Trocar minha senha</Link>
           </div>
         </div>
       </aside>
       <main className="conteudo" id="conteudo" tabIndex={-1}>
+        {erro && <p className="aviso" role="alert">Não foi possível atualizar os dados. {erro}</p>}
         <Outlet context={contexto} />
       </main>
     </div>

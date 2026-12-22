@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Empresas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A93C0E}a:hover{color:#7F2C09}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #E1E5EF;padding:14px 10px;text-align:left;vertical-align:middle}
+.t thead th{color:#566080;font-weight:500}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #1C294D; background: #F4F6FB; min-height: 100vh; display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.45">
+<div style="flex: 1 0 240px; background: #1C294D"><dc-import name="Menu" active="empresas" store="{{store}}" on-store="{{onStore}}" hint-size="100%,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px) 40px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.1">Empresas</h1>
+<p style="margin:0;color:#566080">Administração</p>
+</div>
+
+</header>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section style="flex:2 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;padding:24px;box-sizing:border-box;padding:12px 24px"><div style="overflow-x:auto"><table class="t" style="width:100%;min-width:640px"><thead><tr><th scope="col" style="width:26%">Empresa</th><th scope="col" style="width:20%">Gestor</th><th scope="col" style="width:21%">WhatsApps</th><th scope="col" style="width:12%">Usuários</th><th scope="col" style="width:21%">Acesso</th></tr></thead><tbody><sc-for list="{{rows}}" as="x" hint-placeholder-count="3"><tr><th scope="row" style="font-weight:600;font-size:15px">{{x.n}}</th><td>{{x.g}}</td><td>{{x.w}}</td><td>{{x.u}}</td><td><button type="button" onClick="{{x.go}}" style="min-height:44px;padding:0 14px;border-radius:8px;border:1px solid {{x.bd}};background:{{x.bg}};color:#1C294D;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap">{{x.b}}</button></td></tr></sc-for></tbody></table></div></section>
+<section style="flex:1 1 320px;min-width:0;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:17px;font-size:20px">Nova empresa</h2>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Nome da empresa<input type="text" value="{{nome}}" onChange="{{setNome}}" placeholder="Ex.: Grupo Horizonte" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;font-weight:400;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Nome do gestor<input type="text" value="{{gest}}" onChange="{{setGest}}" placeholder="Dono, gerente ou CEO" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;font-weight:400;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600">E-mail do gestor<input type="email" value="{{mail}}" onChange="{{setMail}}" placeholder="nome@empresa.com" style="border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;min-height:44px;padding:0 12px;box-sizing:border-box;font-weight:400;width:100%"></label>
+<button type="button" onClick="{{criar}}" style="min-height:46px;box-sizing:border-box;padding:0 20px;border:0;border-radius:8px;background:#F3652C;color:#1C294D;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Criar empresa e convidar</button><p style="margin:0;color:#566080">{{msg}}</p></section></div>
+<p style="margin:0;color:#566080">Só o administrador vê esta tela. Os dados de uma empresa nunca aparecem para outra.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = Object.assign({ store: 0, fe: '', fg: '', ft: '' }, { nome:'', gest:'', mail:'', msg:'', nov:[], at:0 }); }
+componentDidMount() { try { const s = Number(localStorage.getItem('sd-loja')); if (s > 0 && s < 4) this.setState({ store: s }); } catch (e) {} }
+renderVals() {
+const CUR={"Boas-vindas": [30, 29, 30], "Qualificação": [26, 21, 14], "Desenvolvimento": [29, 19, 10], "Convite": [14, 10, 8], "Agendado": [6, 5, 3], "Compareceu ou faltou": [3, 2, 2], "Proposta": [6, 4, 2], "Objeções": [4, 3, 2], "Fechado": [12, 8, 5], "Perdido": [18, 16, 20]};
+const LOJA=['Todas as lojas','Loja Centro','Loja Norte','Loja Sul'], VEND=['','Rafael','Camila','Bruno'];
+const st = this.state, S = (o) => this.setState(o);
+const ok = (c) => (!st.store || c.s === st.store) && (!st.fe || c.e === st.fe) && (!st.fg || c.g === st.fg) && (!st.ft || c.t === st.ft);
+const TC = { Quente: '#F3652C', Morno: '#D9A21B', Frio: '#5B7FC7' };
+const V = { store: st.store, onStore: (i) => { try { localStorage.setItem('sd-loja', i); } catch (e) {} S({ store: i }); },
+storeLabel: st.store ? LOJA[st.store] + ' · ' + VEND[st.store] : 'Todas as lojas', fe: st.fe, fg: st.fg, ft: st.ft,
+setFe: (e) => S({ fe: e.target.value }), setFg: (e) => S({ fg: e.target.value }), setFt: (e) => S({ ft: e.target.value }) };
+const E=[['Solar Data','Marina Duarte','3 conectados',4],['Grupo Horizonte','Otto Ramos','14 de 15 conectados',6],['Casa Nobre Móveis','Beatriz Lins','2 conectados',2]].concat(st.nov);
+const f=(k)=>(e)=>S({[k]:e.target.value,msg:''});
+return Object.assign(V,{nome:st.nome,gest:st.gest,mail:st.mail,setNome:f('nome'),setGest:f('gest'),setMail:f('mail'),msg:st.msg||'O gestor recebe um convite por e-mail para criar a senha.',
+criar:()=>{ if(!st.nome.trim()||!st.gest.trim()||!st.mail.includes('@')) return S({msg:'Preencha o nome da empresa, o gestor e um e-mail válido.'}); S({nov:st.nov.concat([[st.nome,st.gest,'Nenhum ainda',1]]),msg:'Empresa criada. Convite enviado para '+st.mail+'.',nome:'',gest:'',mail:''}); },
+rows:E.map((e,i)=>({n:e[0],g:e[1],w:e[2],u:e[3],b:st.at===i?'Você está aqui':'Entrar',bg:st.at===i?'#FDE6DC':'#FFFFFF',bd:st.at===i?'#F3652C':'#8A94B0',go:()=>S({at:i})}))});
+}
+}
+</script>
+</body>
+</html>

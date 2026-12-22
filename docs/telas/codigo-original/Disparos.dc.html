@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Disparos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A93C0E}a:hover{color:#7F2C09}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #E1E5EF;padding:14px 10px;text-align:left;vertical-align:middle}
+.t thead th{color:#566080;font-weight:500}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #1C294D; background: #F4F6FB; min-height: 100vh; display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.45">
+<div style="flex: 1 0 240px; background: #1C294D"><dc-import name="Menu" active="disp" store="{{store}}" on-store="{{onStore}}" hint-size="100%,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px) 40px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.1">Disparos</h1>
+<p style="margin:0;color:#566080">{{storeLabel}}</p>
+</div>
+<a href="DisparoNovo.dc.html" style="min-height:46px;box-sizing:border-box;padding:0 20px;border:0;border-radius:8px;background:#F3652C;color:#1C294D;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Novo disparo</a>
+</header>
+
+<section style="background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start"><div><h2 style="margin:0;font-size:17px;font-size:20px">Reativação de clientes antigos</h2><p style="margin:0;color:#566080">{{runNote}}</p></div><button type="button" onClick="{{pause}}" style="min-height:46px;box-sizing:border-box;padding:0 18px;border:1px solid #8A94B0;border-radius:8px;background:#FFFFFF;color:#1C294D;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">{{pauseLabel}}</button></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:16px;border-radius:8px;background:#E6EAF5"><div style="height:16px;border-radius:8px;background:#F3652C;width:{{pct}}"></div></div><div style="display:flex;justify-content:space-between"><strong>{{prog}}</strong><span style="color:#566080">Termina amanhã, 22/12</span></div></div>
+<dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px"><div><dt style="color:#566080">Entregues</dt><dd style="margin:0;font-size:28px;font-weight:700;line-height:1.2">{{k0}}</dd></div><div><dt style="color:#566080">Responderam</dt><dd style="margin:0;font-size:28px;font-weight:700;line-height:1.2">{{k1}}</dd></div><div><dt style="color:#566080">Falharam</dt><dd style="margin:0;font-size:28px;font-weight:700;line-height:1.2">{{k2}}</dd></div><div><dt style="color:#566080">Pediram para sair</dt><dd style="margin:0;font-size:28px;font-weight:700;line-height:1.2">{{k3}}</dd></div></dl>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+<section style="flex:2 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;padding:24px;box-sizing:border-box;padding:20px 24px 8px"><h2 style="margin:0;font-size:17px">Todos os disparos</h2><div style="overflow-x:auto"><table class="t" style="width:100%;min-width:640px"><thead><tr><th scope="col" style="width:38%">Disparo</th><th scope="col" style="width:18%">Data</th><th scope="col" style="width:14%">Contatos</th><th scope="col" style="width:14%">Respostas</th><th scope="col" style="width:16%">Situação</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="x" hint-placeholder-count="4"><tr><th scope="row" style="font-weight:400"><div style="display:flex;flex-direction:column;gap:2px"><strong>{{x.a}}</strong><span style="font-size:13px;color:#566080">{{x.b}}</span></div></th><td>{{x.d}}</td><td>{{x.c}}</td><td>{{x.r}}</td><td><span style="display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap;background:#E6EAF5;color:#1C294D;background:{{x.bg}};color:{{x.fg}}">{{x.s}}</span></td></tr></sc-for>
+</tbody></table></div></section>
+<section style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:17px">Limite de hoje</h2>
+<sc-for list="{{lim}}" as="x" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between"><span>{{x.l}}</span><strong>{{x.v}}</strong></div><span style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E6EAF5"><span style="width:{{x.w0}};background:#7C8DBD"></span><span style="width:{{x.w1}};background:#1C294D"></span><span style="width:{{x.w2}};background:#F3652C"></span></span></div></sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px"><span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#7C8DBD"></span>Lembretes de agenda</span><span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#1C294D"></span>Follow-up</span><span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#F3652C"></span>Disparo</span><span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#E6EAF5"></span>Livre</span></div><p style="margin:0;color:#566080">Follow-ups têm vaga garantida. {{sobra}}</p><a href="Envios.dc.html" style="font-weight:600;margin-top:auto">Ver fila de envio</a></section></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = Object.assign({ store: 0, fe: '', fg: '', ft: '' }, { p: false }); }
+componentDidMount() { try { const s = Number(localStorage.getItem('sd-loja')); if (s > 0 && s < 4) this.setState({ store: s }); } catch (e) {} }
+renderVals() {
+const CUR={"Boas-vindas": [30, 29, 30], "Qualificação": [26, 21, 14], "Desenvolvimento": [29, 19, 10], "Convite": [14, 10, 8], "Agendado": [6, 5, 3], "Compareceu ou faltou": [3, 2, 2], "Proposta": [6, 4, 2], "Objeções": [4, 3, 2], "Fechado": [12, 8, 5], "Perdido": [18, 16, 20]};
+const LOJA=['Todas as lojas','Loja Centro','Loja Norte','Loja Sul'], VEND=['','Rafael','Camila','Bruno'];
+const st = this.state, S = (o) => this.setState(o);
+const ok = (c) => (!st.store || c.s === st.store) && (!st.fe || c.e === st.fe) && (!st.fg || c.g === st.fg) && (!st.ft || c.t === st.ft);
+const TC = { Quente: '#F3652C', Morno: '#D9A21B', Frio: '#5B7FC7' };
+const V = { store: st.store, onStore: (i) => { try { localStorage.setItem('sd-loja', i); } catch (e) {} S({ store: i }); },
+storeLabel: st.store ? LOJA[st.store] + ' · ' + VEND[st.store] : 'Todas as lojas', fe: st.fe, fg: st.fg, ft: st.ft,
+setFe: (e) => S({ fe: e.target.value }), setFg: (e) => S({ fg: e.target.value }), setFt: (e) => S({ ft: e.target.value }) };
+const T = [['Reativação de clientes antigos','Arquivo CSV','',['19 a 22/12'],[170,160,150],[15,12,10],'en'],['Convite feira solar','Arquivo CSV','',['11/01/2027'],[92,76,61],null,'pr'],['Mudança de endereço','Contatos da Loja Sul','',['10/12'],[0,0,96],[0,0,18],'ok'],['Pesquisa pós-venda','Etapa Fechado','',['03/12'],[12,8,5],[7,4,3],'ok']];
+const ix = st.store ? [st.store - 1] : [0,1,2], sm = (a) => ix.reduce((t, i) => t + a[i], 0);
+const CO = { ok: ['#DDF0E5','#17573A','Concluído'], pr: ['#E6EAF5','#1C294D','Programado'], ag: ['#F3652C','#1C294D','Sai hoje'], en: ['#F3652C','#1C294D','Enviando'] };
+const rows = T.map(x => { const n = sm(x[4]), two = Math.max.apply(null, ix.map(i => x[4][i])) > 100; return { a: x[0], b: x[1], p: x[2], d: two && x[3][1] ? x[3][1] : x[3][0], c: n, r: x[5] ? sm(x[5]) : '—', bg: CO[x[6]][0], fg: CO[x[6]][1], s: CO[x[6]][2] }; }).filter(x => x.c);
+const REM = [1,1,0], FU = [6,5,4], REST = [98,99,97];
+const plano = (i, lim) => { const a = Math.min(REM[i], lim), b = Math.min(FU[i], lim - a), c = Math.min(REST[i], lim - a - b); return { a, b, c, tot: a + b + c, fica: REST[i] - c, fuFica: FU[i] - b }; };
+const e = sm([72,61,53]), q = sm([170,160,150]);
+if (st.p) { rows[0].s = 'Pausado'; rows[0].bg = '#E6EAF5'; }
+return Object.assign(V, { rows, pct: Math.round(e / q * 100) + '%', prog: e + ' de ' + q + ' enviadas', k0: sm([70,59,52]), k1: sm([15,12,10]), k2: sm([2,2,1]), k3: ix.length, lim: ix.map(i => { const p = plano(i, 100); return { l: LOJA[i + 1], v: p.c + ' do disparo', w0: p.a + '%', w1: p.b + '%', w2: p.c + '%' }; }), sobra: ix.reduce((t, i) => t + plano(i, 100).fica, 0) + ' do disparo para amanhã.', pause: () => S({ p: !st.p }), pauseLabel: st.p ? 'Continuar envio' : 'Pausar envio', runNote: st.p ? 'Pausado. Nada sai até você continuar.' : 'Continua hoje às 9h, nos intervalos dos follow-ups' });
+}
+}
+</script>
+</body>
+</html>

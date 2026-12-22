@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Follow-up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A93C0E}a:hover{color:#7F2C09}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #E1E5EF;padding:14px 10px;text-align:left;vertical-align:middle}
+.t thead th{color:#566080;font-weight:500}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #1C294D; background: #F4F6FB; min-height: 100vh; display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.45">
+<div style="flex: 1 0 240px; background: #1C294D"><dc-import name="Menu" active="follow" store="{{store}}" on-store="{{onStore}}" hint-size="100%,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px) 40px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 36px; line-height: 1.1">Follow-up</h1>
+<p style="margin:0;color:#566080">{{storeLabel}}</p>
+</div>
+
+</header>
+<nav aria-label="Follow-up" style="display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #CBD2E3"><a href="FollowHoje.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 16px;text-decoration:none;color:#1C294D;font-size:15px;font-weight:500;box-shadow:none">Hoje</a><a href="FollowCadencia.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 16px;text-decoration:none;color:#1C294D;font-size:15px;font-weight:500;box-shadow:none">Cadência</a><a href="FollowPersonalizados.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 16px;text-decoration:none;color:#1C294D;font-size:15px;font-weight:500;box-shadow:none">Personalizados</a><a href="FollowHistorico.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 16px;text-decoration:none;color:#1C294D;font-size:15px;font-weight:700;box-shadow:inset 0 -3px 0 #F3652C">Histórico</a></nav><div role="group" aria-label="Resultado" style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{res}}" as="x" hint-placeholder-count="5"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="min-height:44px;padding:0 14px;border-radius:8px;border:1px solid {{x.bd}};background:{{x.bg}};color:{{x.fg}};font:inherit;font-weight:600;cursor:pointer">{{x.label}}</button></sc-for></div>
+<section style="background:#FFFFFF;border:1px solid #E1E5EF;border-radius:14px;padding:24px;box-sizing:border-box;padding:12px 24px"><div style="overflow-x:auto"><table class="t" style="width:100%;min-width:760px"><thead><tr><th scope="col" style="width:17%">Enviado em</th><th scope="col" style="width:27%">Contato</th><th scope="col" style="width:18%">Loja</th><th scope="col" style="width:17%">Follow-up</th><th scope="col" style="width:21%">Resultado</th></tr></thead><tbody><sc-for list="{{rows}}" as="x" hint-placeholder-count="9"><tr><td>{{x.d}}</td><th scope="row" style="font-weight:600">{{x.n}}</th><td>{{x.l}}</td><td><span style="display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap;background:#E6EAF5;color:#1C294D">{{x.f}}</span></td><td><span style="display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap;background:#E6EAF5;color:#1C294D;background:{{x.bg}};color:{{x.fg}}">{{x.r}}</span></td></tr></sc-for></tbody></table></div></section>
+<p style="margin:0;color:#566080">Quem pede para sair fica bloqueado para follow-ups e disparos em todas as lojas.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = Object.assign({ store: 0, fe: '', fg: '', ft: '' }, { r: '' }); }
+componentDidMount() { try { const s = Number(localStorage.getItem('sd-loja')); if (s > 0 && s < 4) this.setState({ store: s }); } catch (e) {} }
+renderVals() {
+const CUR={"Boas-vindas": [30, 29, 30], "Qualificação": [26, 21, 14], "Desenvolvimento": [29, 19, 10], "Convite": [14, 10, 8], "Agendado": [6, 5, 3], "Compareceu ou faltou": [3, 2, 2], "Proposta": [6, 4, 2], "Objeções": [4, 3, 2], "Fechado": [12, 8, 5], "Perdido": [18, 16, 20]};
+const LOJA=['Todas as lojas','Loja Centro','Loja Norte','Loja Sul'], VEND=['','Rafael','Camila','Bruno'];
+const st = this.state, S = (o) => this.setState(o);
+const ok = (c) => (!st.store || c.s === st.store) && (!st.fe || c.e === st.fe) && (!st.fg || c.g === st.fg) && (!st.ft || c.t === st.ft);
+const TC = { Quente: '#F3652C', Morno: '#D9A21B', Frio: '#5B7FC7' };
+const V = { store: st.store, onStore: (i) => { try { localStorage.setItem('sd-loja', i); } catch (e) {} S({ store: i }); },
+storeLabel: st.store ? LOJA[st.store] + ' · ' + VEND[st.store] : 'Todas as lojas', fe: st.fe, fg: st.fg, ft: st.ft,
+setFe: (e) => S({ fe: e.target.value }), setFg: (e) => S({ fg: e.target.value }), setFt: (e) => S({ ft: e.target.value }) };
+const seg = (arr, cur, key) => arr.map(a => ({ label: a[1], on: cur === a[0], bg: cur === a[0] ? '#1C294D' : '#FFFFFF', fg: cur === a[0] ? '#FFFFFF' : '#1C294D', bd: cur === a[0] ? '#1C294D' : '#CBD2E3', pick: () => S({ [key]: a[0] }) }));
+const HI=[["19/12 15:30", "Sandra Melo", 1, "Dia 3", "Respondeu"], ["19/12 14:10", "Paulo César", 2, "Dia 7", "Agendou visita"], ["19/12 10:32", "Igor Batista", 2, "Dia 5", "Sem resposta"], ["19/12 10:05", "Lúcia Andrade", 1, "Dia 3", "Sem resposta"], ["19/12 09:40", "Eduardo Sales", 1, "Dia 1", "Sem resposta"], ["18/12 11:05", "Rita Moreira", 3, "Dia 30", "Pediu para sair"], ["17/12 16:15", "Luís Amaral", 3, "Dia 5", "Falhou"], ["17/12 10:00", "Joaquim Dias", 3, "Dia 1", "Sem resposta"], ["16/12 09:30", "Carla Teles", 1, "Dia 1", "Respondeu"]];
+const CO = { 'Respondeu': ['#DDF0E5','#17573A'], 'Agendou visita': ['#DDF0E5','#17573A'], 'Falhou': ['#FBD9CA','#7F2C09'], 'Pediu para sair': ['#FBD9CA','#7F2C09'] };
+const b = HI.filter(h => !st.store || h[2] === st.store);
+return Object.assign(V, { res: seg([['','Todos (' + b.length + ')']].concat(['Respondeu','Agendou visita','Sem resposta','Falhou','Pediu para sair'].map(r => [r, r + ' (' + b.filter(h => h[4] === r).length + ')'])), st.r, 'r'),
+rows: b.filter(h => !st.r || h[4] === st.r).map(h => ({ d: h[0], n: h[1], l: LOJA[h[2]], f: h[3], r: h[4], bg: (CO[h[4]] || ['#E6EAF5'])[0], fg: (CO[h[4]] || [0,'#1C294D'])[1] })) });
+}
+}
+</script>
+</body>
+</html>

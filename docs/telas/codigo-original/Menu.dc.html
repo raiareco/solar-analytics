@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Menu lateral</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; background: #1C294D; color: #FFFFFF; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; min-height: 900px">
+<div style="position: relative">
+<button type="button" onClick="{{toggle}}" aria-expanded="{{open}}" aria-label="Trocar de loja" style="width: 100%; min-height: 56px; box-sizing: border-box; border: 1px solid #46547F; background: #26355F; color: #FFFFFF; border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">{{currentName}}</span>
+<span style="font-size: 12px; color: #C3CBE2">{{currentSub}}</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F3652C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4-4 4 4M4 10l4 4 4-4"></path></svg>
+</button>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 62px; left: 0; right: 0; z-index: 20; background: #FFFFFF; color: #1C294D; border-radius: 10px; padding: 6px; box-shadow: 0 12px 32px rgba(10,16,36,.35); display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="border: 0; background: {{o.bg}}; color: #1C294D; border-radius: 7px; padding: 8px 10px; min-height: 48px; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+<span style="font-size: 14px; font-weight: 600">{{o.label}}</span>
+<span style="font-size: 12px; color: #566080">{{o.sub}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="7">
+<a href="{{l.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: {{l.weight}}; color: {{l.color}}; background: {{l.bg}}">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.icon}}"></path></svg>
+<span>{{l.label}}</span>
+</a>
+</sc-for>
+<span style="margin:14px 12px 4px;font-size:12px;color:#C3CBE2">Administração</span>
+<sc-for list="{{links2}}" as="l" hint-placeholder-count="3"><a href="{{l.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: {{l.weight}}; color: {{l.color}}; background: {{l.bg}}">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.icon}}"></path></svg>
+<span>{{l.label}}</span>
+</a>
+</sc-for>
+</nav>
+<div style="margin-top: 12px; padding: 0 12px; display: flex; flex-direction: column; gap: 14px">
+<img src="/_blob/975f6439e2158984580d6a61576e5a2c" alt="Solar Data" style="width: 120px; height: auto; display: block">
+<span style="font-size: 12px; line-height: 1.5; color: #C3CBE2">Última análise da IA: hoje, 1h12</span>
+<div style="border-top: 1px solid #3A4870; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column"><strong style="font-size: 14px">Você</strong><span style="font-size: 12px; color: #C3CBE2">Administrador</span></span><a href="Login.dc.html" style="color: #FFFFFF; font-size: 14px; min-height: 44px; display: flex; align-items: center">Sair</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":null,"default":"dash"},"store":{"editor":null,"default":0},"onStore":{"editor":null},"$preview":{"width":240,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { open: false, own: 0 }; }
+renderVals() {
+const S = [['Todas as lojas','Solar Data · 3 WhatsApps'],['Loja Centro','Rafael · conectado'],['Loja Norte','Camila · conectado'],['Loja Sul','Bruno · conectado']];
+const cur = this.props.onStore ? (this.props.store ?? 0) : this.state.own;
+const L = [
+['dash','Dashboard','Main.dc.html','M3 3h6v8H3zM11 3h6v5h-6zM11 11h6v6h-6zM3 14h6v3H3z'],
+['conv','Conversas','Conversas.dc.html','M3 4h14v10H9l-4 3v-3H3z'],
+['funil','Funil','Funil.dc.html','M3 3h4v14H3zM8.5 3h4v9h-4zM14 3h3v6h-3z'],
+['follow','Follow-up','FollowHoje.dc.html','M16.5 10a6.5 6.5 0 1 1-2-4.7M16.5 3v3.5H13M10 6.5V10l2.5 1.5'],
+['disp','Disparos','Disparos.dc.html','M17 3L3 9l5 2.5L10.500 17zM17 3l-9 8.500'],
+['envios','Fila de envio','Envios.dc.html','M3 5h14M3 10h9M3 15h5M15 11v6M12.5 14.5L15 17l2.5-2.5'],
+['agenda','Agenda','Agenda.dc.html','M3 5h14v12H3zM3 9h14M7 3v4M13 3v4'],
+['empresas','Empresas','Empresas.dc.html','M3 17V5l7-2v14M10 8h7v9H3M6 8h1M6 11h1M13 11h1M13 14h1'],
+['usuarios','Usuários','Usuarios.dc.html','M7.5 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 17c0-3 2.500-5 5.500-5s5.500 2 5.500 5M13 3.500a3 3 0 0 1 0 5.200M15 12.500c1.800.700 3 2.300 3 4.500'],
+['config','Configurações','Configuracoes.dc.html','M3 6h8M15 6h2M3 14h2M9 14h8M13 4v4M7 12v4']];
+const active = this.props.active ?? 'dash';
+return {
+open: this.state.open,
+toggle: () => this.setState({ open: !this.state.open }),
+currentName: S[cur][0], currentSub: S[cur][1],
+options: S.map((s, i) => ({ label: s[0], sub: s[1], bg: i === cur ? '#FDE6DC' : 'transparent', pick: () => { this.setState({ open: false, own: i }); if (this.props.onStore) this.props.onStore(i); } })),
+...((mk) => ({ links: L.slice(0, 7).map(mk), links2: L.slice(7).map(mk) }))(l => { const on = l[0] === active; return { label: l[1], href: l[2], icon: l[3], color: on ? '#1C294D' : '#E4E8F4', bg: on ? '#F3652C' : 'transparent', weight: on ? 700 : 500 }; })
+};
+}
+}
+</script>
+</body>
+</html>
